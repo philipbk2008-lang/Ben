@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<title>Windows Security Alert</title>
+<style>
+    body {
+        background-color: #000;
+        color: #0f0;
+        font-family: monospace;
+        margin: 0;
+        overflow: hidden;
+    }
+    .terminal {
+        padding: 20px;
+        white-space: pre-line;
+        font-size: 18px;
+    }
+    .blink {
+        animation: blink 1s infinite;
+    }
+    @keyframes blink {
+        50% { opacity: 0; }
+    }
+    button {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        padding: 10px;
+    }
+</style>
+</head>
+<body>
+
+<div class="terminal" id="terminal"></div>
+<button onclick="stopPrank()">EXIT</button>
+
+<script>
+const text = [
+"[ OK ] Starting system scan...",
+"[ OK ] Checking files...",
+"[ WARNING ] Suspicious activity detected...",
+"[ ERROR ] Unauthorized access...",
+"[ ALERT ] Webcam access granted...",
+"[ ALERT ] Microphone access granted...",
+"[ UPLOADING ] Sending data...",
+"[ CRITICAL ] System breach detected...",
+"",
+"😈 You are being watched...",
+"😈 You are being watched..."
+];
+
+let i = 0;
+function typeLine() {
+    if (i < text.length) {
+        document.getElementById("terminal").innerHTML += text[i] + "\\n";
+        i++;
+        setTimeout(typeLine, 1200);
+    }
+}
+typeLine();
+
+// Fake jumpscare sound
+setTimeout(() => {
+    let audio = new Audio("https://www.soundjay.com/button/beep-07.wav");
+    audio.play();
+}, 6000);
+
+// Mikrofon (kun ved klikk)
+document.addEventListener("click", () => {
+    navigator.mediaDevices.getUserMedia({ audio: true })
+    .then(() => {
+        alert("😈du blir sett på¨. du blir sett på");
+    })
+    .catch(() => {});
+}, { once: true });
+
+function stopPrank() {
+    document.body.innerHTML = "<h1 style='color:white;text-align:center;margin-top:20%'>😈 GOTCHA!</h1>";
+}
+</script>
+
+</body>
+</html>
